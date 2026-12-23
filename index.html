@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game of Life</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23ebe9e1' d='M0 0h3v3H0z'/%3E%3Cpath fill='%231d1c1a' d='M1 0h1v1H1zM2 1h1v1H2zM0 2h3v1H0z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Game of Life</h1>
+    <p>Generation <span id="generation">0</span></p>
+    <p>Population <span id="population">0</span></p>
+  </header>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Simulation">
+      <button type="button" id="play" title="Space">Play</button>
+      <button type="button" id="step" title="S">Step</button>
+      <button type="button" id="restart" title="Back to generation 0 (R)">Restart</button>
+      <button type="button" id="clear" title="C">Clear</button>
+    </div>
+    <div class="group" role="group" aria-label="Tool">
+      <button type="button" data-tool="draw" title="D">Draw</button>
+      <button type="button" data-tool="erase" title="E">Erase</button>
+      <button type="button" data-tool="pan" title="P, or drag with the middle button">Pan</button>
+      <select id="pattern" aria-label="Pattern to place" title="Click the grid to place it, T to turn it, Esc to stop">
+        <option value="">Pattern</option>
+      </select>
+      <button type="button" id="turn" title="T" hidden>Turn</button>
+    </div>
+    <div class="group" role="group" aria-label="View">
+      <button type="button" id="zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button type="button" id="fit" title="Show all live cells (F)">Fit</button>
+    </div>
+  </div>
+
+  <canvas id="grid" role="img" aria-label="The grid"></canvas>
+
+  <footer>
+    <form id="fill" novalidate>
+      <span class="field">
+        <label for="fill-width">Fill</label>
+        <input id="fill-width" type="number" min="1" max="500" value="60" aria-label="Fill width in cells">
+        <span>×</span>
+        <input id="fill-height" type="number" min="1" max="500" value="40" aria-label="Fill height in cells">
+      </span>
+      <span class="field">
+        <label for="fill-density">Density</label>
+        <input id="fill-density" type="number" min="1" max="100" value="30">
+        <span>%</span>
+      </span>
+      <button title="N">Randomize</button>
+    </form>
+    <div class="field">
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" min="0" max="16" value="3">
+      <output id="speed-value" for="speed">2 per second</output>
+    </div>
+  </footer>
+
+  <script src="js/life.js"></script>
+  <script src="js/patterns.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

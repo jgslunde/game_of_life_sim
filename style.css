@@ -1,0 +1,306 @@
+:root {
+  --paper: #ebe9e1;
+  --ink: #1d1c1a;
+  --faded: #5f5c53;
+  --rule: #c4c0b2;
+  --red: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/20px Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+header,
+.controls,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 0 16px;
+}
+
+header {
+  gap: 0 24px;
+  padding-top: 12px;
+}
+
+h1,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+h1 {
+  flex: 1;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+header p {
+  color: var(--faded);
+}
+
+header span {
+  display: inline-block;
+  min-width: 4ch;
+  color: var(--ink);
+  text-align: right;
+}
+
+.controls {
+  gap: 0 24px;
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+
+.group {
+  display: flex;
+  align-items: baseline;
+  gap: 0 16px;
+  min-width: 0;
+}
+
+.group + .group {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+
+.group:last-child {
+  margin-left: auto;
+  border-left: 0;
+}
+
+button,
+select,
+input {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* The underline is a background because select ignores text-decoration, and so
+   that it stays next to the text however tall the control is. */
+button,
+select,
+input[type="number"] {
+  --line: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(currentColor, currentColor) no-repeat
+    0 calc(50% + 12px) / 100% var(--line);
+}
+
+button,
+select {
+  padding: 4px 0;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover,
+select:hover {
+  --line: 2px;
+}
+
+button[aria-pressed="true"],
+select.active {
+  --line: 2px;
+  color: var(--red);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Wide enough for "Pause", so nothing shifts when the label changes. */
+#play {
+  width: 2.9em;
+}
+
+#zoom-in,
+#zoom-out {
+  min-width: 1em;
+  text-align: center;
+}
+
+select {
+  min-width: 0;
+  appearance: none;
+  field-sizing: content;
+  text-overflow: ellipsis;
+}
+
+select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+canvas {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: solid var(--ink);
+  border-width: 1px 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas[data-tool="draw"],
+canvas[data-tool="erase"],
+canvas[data-tool="place"] {
+  cursor: crosshair;
+}
+
+canvas[data-tool="pan"] {
+  cursor: grab;
+}
+
+canvas.panning {
+  cursor: grabbing;
+}
+
+footer {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-top: 8px;
+  padding-bottom: 10px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="number"] {
+  --line: 1px;
+  width: 4ch;
+  padding: 4px 0;
+  text-align: center;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+input[type="range"] {
+  width: 140px;
+  height: 20px;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: var(--ink);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 7px;
+  height: 15px;
+  margin-top: -7px;
+  background: var(--ink);
+  appearance: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 7px;
+  height: 15px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+output {
+  min-width: 6.4em;
+  text-align: right;
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  button,
+  select {
+    min-height: 40px;
+    padding: 10px 0;
+  }
+
+  /* Anything smaller makes iOS zoom the page when a field is focused. */
+  input[type="number"] {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+
+  input[type="range"] {
+    height: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  h1 {
+    flex-basis: 100%;
+  }
+
+  header span {
+    text-align: left;
+  }
+
+  .controls {
+    justify-content: space-between;
+    padding-bottom: 2px;
+  }
+
+  .group + .group {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* View goes next to Play, so the tools have a row to themselves and nothing
+     moves when Turn appears. */
+  .group:nth-child(2) {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  footer {
+    padding-top: 2px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}
